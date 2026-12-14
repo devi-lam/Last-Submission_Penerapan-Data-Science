@@ -1,10 +1,8 @@
 ﻿from pathlib import Path
 
-import matplotlib.pyplot as plt
 import joblib
 import numpy as np
 import pandas as pd
-import seaborn as sns
 import streamlit as st
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -69,10 +67,6 @@ NUMERICAL_FEATURES = [
 ]
 
 ALL_FEATURES = NUMERICAL_FEATURES + CATEGORICAL_FEATURES
-
-sns.set_theme(style="whitegrid")
-plt.rcParams["font.sans-serif"] = "DejaVu Sans"
-
 
 @st.cache_resource
 def load_model_and_preprocessor():
@@ -248,15 +242,8 @@ feature_imp_df = pd.DataFrame(
     }
 ).sort_values("Tingkat Kepentingan", ascending=False)
 
-fig, ax = plt.subplots(figsize=(8, 4))
-sns.barplot(
-    x="Tingkat Kepentingan",
-    y="Indikator",
-    data=feature_imp_df.head(10),
-    hue="Indikator",
-    palette="viridis",
-    legend=False,
-    ax=ax,
+st.bar_chart(
+    feature_imp_df.head(10),
+    x="Indikator",
+    y="Tingkat Kepentingan",
 )
-ax.set_title("Bobot Pengaruh Variabel terhadap Prediksi Dropout")
-st.pyplot(fig)
