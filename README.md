@@ -44,7 +44,7 @@ pip install pandas numpy matplotlib seaborn scikit-learn
 
 1. Pastikan semua file berikut berada dalam satu folder:
    - `app.py`
-   - `model-1.pkl`
+   - `model-1-data.pkl`
    - `data.csv`
    - `requirements.txt`
 2. Buat dan aktifkan virtual environment, lalu instal dependency:
@@ -65,7 +65,7 @@ streamlit run app.py
 
 ## Deployment Streamlit Community Cloud
 
-1. Unggah proyek ke repository GitHub yang berisi `app.py`, `model-1.pkl`, `data.csv`, dan `requirements.txt`.
+1. Unggah proyek ke repository GitHub yang berisi `app.py`, `model-1-data.pkl`, `data.csv`, dan `requirements.txt`.
 2. Buka [Streamlit Community Cloud](https://share.streamlit.io/) dan masuk dengan akun GitHub.
 3. Pilih **Deploy an app**, lalu isi:
    - Repository: repository GitHub proyek ini
