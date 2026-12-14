@@ -1,6 +1,6 @@
 ﻿from pathlib import Path
+import pickle
 
-import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -9,7 +9,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data.csv"
-MODEL_PATH = BASE_DIR / "model-1.joblib"
+MODEL_PATH = BASE_DIR / "model-1.pkl"
 
 CATEGORICAL_FEATURES = [
     "Marital_status",
@@ -94,7 +94,8 @@ def load_model_and_preprocessor():
     )
     preprocessor.fit(df)
 
-    model = joblib.load(MODEL_PATH)
+    with MODEL_PATH.open("rb") as model_file:
+        model = pickle.load(model_file)
     feature_names = preprocessor.get_feature_names_out()
     if model.n_features_in_ != len(feature_names):
         raise ValueError(
