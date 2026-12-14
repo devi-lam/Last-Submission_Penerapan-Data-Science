@@ -108,24 +108,87 @@ Link Dashboard: https://datastudio.google.com/reporting/c3c4899b-3611-477c-8c86-
 
 ## Conclusion
 
-Berdasarkan hasil analisis data eksploratif (EDA) pada dataset Edutech, dapat disimpulkan beberapa hal utama:
+### Ringkasan Temuan Utama
 
-1. Faktor Akademis Semester Awal adalah Prediktor Utama: Mahasiswa yang gagal menyelesaikan/menyetujui unit mata kuliah (Curricular units approved) pada semester 1 dan semester 2 memiliki kecenderungan dropout yang jauh lebih tinggi. Rata-rata nilai (grade) semester awal yang rendah berbanding lurus dengan peningkatan risiko putus studi.
+Analisis pada 4.424 mahasiswa menunjukkan bahwa 1.421 mahasiswa (32,1%) berstatus dropout. Temuan berikut merupakan asosiasi pada data historis, bukan bukti hubungan sebab-akibat:
 
-2. Kondisi Finansial Sangat Mempengaruhi Kelangsungan Studi: Mahasiswa yang tidak melunasi uang kuliah tepat waktu (Tuition_fees_up_to_date = 0) atau memiliki status penunggak utang (Debtor = 1) mendominasi proporsi angka dropout. Sebaliknya, mahasiswa pemegang beasiswa (Scholarship_holder = 1) cenderung memiliki tingkat penyelesaian studi yang jauh lebih stabil.
+1. **Performa akademik semester 1 dan 2 adalah indikator risiko paling kuat.** Rata-rata nilai mahasiswa dropout adalah 7,26 pada semester 1 dan 5,90 pada semester 2, sedangkan mahasiswa non-dropout memiliki rata-rata 12,24 dan 12,28. Selisih yang besar ini menunjukkan bahwa ketidakmampuan memperoleh nilai yang memadai tidak hanya menjadi gejala, tetapi juga dapat menandai akumulasi kesulitan belajar. Mahasiswa yang tidak menyetujui unit mata kuliah pada semester awal berisiko lebih tinggi karena tertinggal dari progres studi, sehingga beban kuliah berikutnya semakin sulit diselesaikan.
 
-3. Faktor Usia Pendaftaran (Age at Enrollment): Mahasiswa yang mendaftar pada usia yang lebih tua (kategori mahasiswa dewasa/pekerja) menunjukkan kerentanan dropout yang lebih tinggi dibandingkan mahasiswa yang masuk langsung setelah lulus pendidikan menengah, diduga karena adanya pembagian fokus antara pekerjaan/keluarga dan akademik.
+2. **Kondisi finansial berhubungan kuat dengan kelangsungan studi.** Tingkat dropout mencapai 86,6% pada mahasiswa yang belum melunasi SPP tepat waktu (`Tuition_fees_up_to_date = 0`) dan 62,0% pada mahasiswa yang memiliki tunggakan (`Debtor = 1`). Sebaliknya, tingkat dropout hanya 12,2% pada pemegang beasiswa (`Scholarship_holder = 1`). Ini mengindikasikan bahwa hambatan pembayaran dapat langsung mengganggu keberlangsungan kuliah, sedangkan beasiswa berfungsi sebagai penyangga finansial sekaligus mengurangi tekanan untuk berhenti studi.
 
-### Rekomendasi Action Items (Optional)
+3. **Mahasiswa yang mendaftar pada usia lebih tua memiliki risiko lebih tinggi.** Rata-rata usia mahasiswa dropout adalah 26,07 tahun, dibandingkan 21,94 tahun pada mahasiswa non-dropout. Perbedaan ini kemungkinan mencerminkan tuntutan kerja, keluarga, dan waktu yang lebih terbatas untuk belajar. Namun, usia bukan penyebab langsung; institusi perlu memeriksa apakah mahasiswa dewasa mendapatkan fleksibilitas jadwal dan beban studi yang sesuai.
 
-Guna meminimalkan angka dropout dan mencapai target retensi mahasiswa, berikut beberapa rekomendasi aksi nyata yang dapat diterapkan oleh perusahaan/institusi Edutech:
+4. **Profil risiko perlu dibaca secara gabungan, bukan berdasarkan satu faktor.** Mahasiswa dengan nilai rendah, nol unit mata kuliah yang disetujui, pembayaran SPP tidak lancar, dan tanpa beasiswa perlu diprioritaskan untuk intervensi. Sebaliknya, nilai akademik yang baik dapat menurunkan risiko meskipun mahasiswa menghadapi kendala finansial atau usia yang lebih tua.
 
-1. EWS (Early Warning System) Akademis di Semester 1: Membangun sistem peringatan dini yang secara otomatis memberi alert kepada dosen wali/penasihat akademik jika mahasiswa tidak lulus unit mata kuliah minimum atau memperoleh nilai di bawah standar pada evaluasi semester 1.
+### Performa Model
 
-2. Program Mentoring & Bimbingan Khusus: Menyediakan sesi remedial, kelompok belajar, dan peer-tutoring khusus bagi mahasiswa yang terindikasi mengalami kesulitan akademik pada mata kuliah kritis.
+Prototipe aplikasi menggunakan **Logistic Regression** sebagai model utama. Pada data uji berjumlah 885 mahasiswa (20% data dengan pembagian stratifikasi), model memperoleh:
 
-3. Restrukturisasi & Fleksibilitas Skema Pembayaran SPP: Memfasilitasi program cicilan SPP atau bantuan dana darurat bagi mahasiswa penunggak utang (Debtor) agar masalah keuangan tidak langsung menghentikan proses pembelajaran mereka.
+- **Accuracy: 87,91%** — sekitar 88 dari 100 prediksi sesuai dengan status aktual.
+- **Precision untuk dropout: 84,98%** — dari seluruh mahasiswa yang diprediksi dropout, sekitar 85% memang benar-benar dropout.
+- **Recall untuk dropout: 75,70%** — model berhasil mendeteksi sekitar 76% dari seluruh mahasiswa dropout aktual.
+- **F1-score untuk dropout: 80,07%** — keseimbangan antara precision dan recall untuk kelas dropout.
 
-4. Perluasan dan Targetisasi Beasiswa: Menambah kuota beasiswa berbasis kebutuhan finansial (need-based scholarship) dan mengalokasikannya secara presisi kepada mahasiswa berisiko tinggi yang menunjukkan komitmen akademik baik.
+Untuk kebutuhan *early warning system*, recall sangat penting karena kegagalan mendeteksi mahasiswa berisiko dapat membuat institusi melewatkan kesempatan untuk membantu. Logistic Regression dipilih karena recall-nya lebih tinggi daripada Random Forest pada data uji (75,70% dibandingkan 70,77%), meskipun precision-nya lebih rendah (84,98% dibandingkan 88,94%). Dengan kata lain, model ini lebih baik dalam menangkap mahasiswa yang benar-benar berisiko, tetapi juga menghasilkan lebih banyak sinyal peringatan palsu. F1-score Logistic Regression juga lebih tinggi (80,07% dibandingkan 78,82%), sehingga model ini lebih seimbang untuk kasus penggunaan saat ini.
 
-5. Dukungan Khusus untuk Mahasiswa Non-Tradisional/Dewasa: Menyediakan fleksibilitas waktu kuliah (misalnya kelas malam atau blended learning) serta penyesuaian beban SKS bagi mahasiswa yang masuk di usia lebih dewasa untuk membantu keseimbangan antara akademik dan kehidupan personal/kerja.
+### Fitur Paling Berpengaruh
+
+Analisis **feature importance Random Forest** menunjukkan bahwa sepuluh fitur paling berpengaruh menyumbang sekitar 38,5% dari total kepentingan model. Fitur teratas adalah:
+
+| Peringkat | Fitur | Nilai kepentingan |
+|---|---|---:|
+| 1 | Nilai semester 2 (`Curricular_units_2nd_sem_grade`) | 0,0938 |
+| 2 | Nol unit mata kuliah disetujui pada semester 2 (`approved_0`) | 0,0623 |
+| 3 | Nilai semester 1 (`Curricular_units_1st_sem_grade`) | 0,0452 |
+| 4 | Nol unit mata kuliah disetujui pada semester 1 (`approved_0`) | 0,0377 |
+| 5 | SPP tidak lunas tepat waktu (`Tuition_fees_up_to_date_0`) | 0,0371 |
+| 6 | SPP lunas tepat waktu (`Tuition_fees_up_to_date_1`) | 0,0328 |
+| 7 | Nilai masuk (`Admission_grade`) | 0,0231 |
+| 8 | Nilai kualifikasi sebelumnya (`Previous_qualification_grade`) | 0,0221 |
+| 9 | Enam unit mata kuliah disetujui pada semester 2 (`approved_6`) | 0,0165 |
+| 10 | Enam unit mata kuliah disetujui pada semester 1 (`approved_6`) | 0,0141 |
+
+Hasil ini menegaskan bahwa performa semester berjalan adalah sinyal paling dini dan paling informatif. Nilai dan jumlah unit yang disetujui menunjukkan apakah mahasiswa mampu mengikuti ritme akademik. Status pembayaran SPP juga penting karena mengungkap hambatan finansial yang dapat menghentikan proses belajar. Nilai masuk dan nilai kualifikasi sebelumnya berfungsi sebagai konteks kesiapan awal, tetapi pengaruhnya lebih kecil dibandingkan perkembangan akademik setelah mahasiswa mulai kuliah.
+
+### Implikasi untuk Pengambilan Keputusan
+
+Institusi sebaiknya menggunakan model sebagai alat untuk memprioritaskan pemeriksaan dan dukungan, bukan untuk memutuskan mahasiswa harus dikeluarkan. Mahasiswa dengan probabilitas risiko tinggi perlu diperiksa lebih lanjut oleh dosen pembimbing dan bagian keuangan. Intervensi paling efektif dilakukan segera setelah nilai semester 1 atau progres unit mata kuliah menunjukkan penurunan, lalu dipantau kembali pada semester 2. Karena model dapat menghasilkan sinyal palsu, keputusan akhir tetap perlu mempertimbangkan konteks mahasiswa seperti kondisi keluarga, pekerjaan, dan dukungan sosial.
+
+### Rekomendasi Action Items
+
+Prioritas berikut ditentukan dari besarnya risiko pada segmen data. Ambang batas yang digunakan adalah **pemicu intervensi**, bukan jaminan bahwa mahasiswa akan berhenti atau lulus.
+
+#### 1. Prioritas Tinggi — Aktifkan Early Warning System (EWS) setelah evaluasi Semester 1
+
+- **Dasar data:** Pada Semester 1, mahasiswa yang menyetujui maksimal 2 unit mata kuliah (`approved <= 2`) memiliki tingkat dropout 77,1% (775 dari 1.005 mahasiswa). Mahasiswa dengan nilai rata-rata maksimal 10 (`grade <= 10`) memiliki tingkat dropout 78,7% (630 dari 801 mahasiswa).
+- **Tindakan:** Gunakan dua pemicu otomatis. Mahasiswa masuk daftar risiko jika memenuhi salah satu kondisi: `approved <= 2` atau `grade <= 10`. Sistem harus mengirim notifikasi ke dosen pembimbing dan tim akademik setelah hasil evaluasi semester tersedia.
+- **Implementasi:** Buat aturan di sistem akademik, tetapkan SLA kontak awal maksimal 3 hari kerja, lalu catat hasil pemeriksaan melalui dashboard. Dosen pembimbing perlu memeriksa apakah kesulitan berasal dari mata kuliah tertentu, kehadiran, atau beban studi sebelum menentukan bantuan.
+- **Indikator keberhasilan:** persentase mahasiswa berisiko yang berhasil dikontak dalam 3 hari; persentase yang menyusun rencana akademik; perubahan nilai atau jumlah unit disetujui pada evaluasi berikutnya; serta penurunan dropout pada segmen yang mendapat intervensi.
+
+#### 2. Prioritas Tinggi — Berikan intervensi akademik terarah bagi mahasiswa dengan sinyal ganda
+
+- **Dasar data:** Mahasiswa dengan `approved <= 2` dan `grade <= 10` pada Semester 1 memiliki tingkat dropout 79,3% (624 dari 787 mahasiswa). Pada Semester 2, mahasiswa dengan `approved <= 2` memiliki tingkat dropout 78,6% (929 dari 1.182 mahasiswa).
+- **Tindakan:** Berikan remedial, peer-tutoring, dan peninjauan beban SKS selama 4–8 minggu. Prioritas pertama diberikan kepada mata kuliah yang belum disetujui atau memiliki nilai terendah, bukan kepada seluruh mata kuliah secara seragam.
+- **Implementasi:** Setiap mahasiswa memperoleh rencana tindakan yang mencantumkan mata kuliah target, jadwal bimbingan, capaian mingguan, dan penanggung jawab. Setelah 4 minggu, tim menilai apakah mahasiswa sudah menunjukkan peningkatan; jika belum, eskalasikan ke konseling akademik atau penyesuaian beban studi.
+- **Indikator keberhasilan:** jumlah mata kuliah yang berhasil disetujui pada evaluasi berikutnya, kenaikan nilai, tingkat kehadiran bimbingan, dan proporsi mahasiswa yang kembali ke tingkat risiko lebih rendah.
+
+#### 3. Prioritas Tinggi — Gabungkan bantuan pembayaran dengan pemantauan akademik
+
+- **Dasar data:** Mahasiswa dengan `approved <= 2` pada Semester 1 dan `Tuition_fees_up_to_date = 0` memiliki tingkat dropout 97,1% (267 dari 275 mahasiswa). Segmen ini sangat kecil tetapi risiko dropout-nya paling tinggi.
+- **Tindakan:** Jangan menunggu mahasiswa menunggak lebih lama. Saat segmen tersebut terdeteksi, tawarkan skema cicilan, bantuan dana darurat, atau penjadwalan ulang pembayaran, sekaligus memasukkan mahasiswa ke program akademik pada Action Item 2.
+- **Implementasi:** Buat alur 48 jam yang melibatkan bagian keuangan dan dosen pembimbing. Bagian keuangan memverifikasi kemampuan bayar dan menawarkan opsi pembayaran; tim akademik memeriksa beban studi. Keputusan bantuan harus dicatat agar tidak bersifat manual atau tidak konsisten.
+- **Indikator keberhasilan:** persentase segmen yang menerima opsi pembayaran dalam 48 jam; persentase yang kembali memiliki status pembayaran tepat waktu; serta dropout pada segmen ini dibandingkan dengan baseline 97,1%.
+
+#### 4. Prioritas Menengah — Targetkan beasiswa need-based pada kelompok berisiko finansial
+
+- **Dasar data:** Mahasiswa yang memiliki tunggakan (`Debtor = 1`) dan belum melunasi SPP tepat waktu (`Tuition_fees_up_to_date = 0`) memiliki tingkat dropout 87,4% (215 dari 246 mahasiswa). Sementara itu, tingkat dropout pemegang beasiswa hanya 12,2%, sehingga bantuan finansial dapat menjadi dukungan yang relevan meskipun hasil ini belum membuktikan sebab-akibat.
+- **Tindakan:** Gunakan kriteria kebutuhan finansial dan risiko akademik untuk menentukan penerima beasiswa darurat. Prioritas diberikan pada segmen `Debtor = 1` dan `Tuition_fees_up_to_date = 0`, terutama jika juga memenuhi pemicu akademik `approved <= 2`.
+- **Implementasi:** Buat kuota beasiswa darurat dengan proses pengajuan sederhana, verifikasi pendapatan atau status tunggakan, serta batas waktu keputusan. Pastikan bantuan disertai monitoring akademik agar penerima tidak hanya memperoleh dukungan biaya tetapi juga bantuan belajar.
+- **Indikator keberhasilan:** jumlah penerima yang tetap terdaftar pada semester berikutnya, perubahan status pembayaran, dan perbandingan dropout penerima beasiswa dengan kelompok berisiko yang tidak menerima bantuan.
+
+#### 5. Prioritas Menengah — Sediakan dukungan fleksibel bagi mahasiswa usia 26 tahun ke atas
+
+- **Dasar data:** Mahasiswa berusia minimal 26 tahun saat mendaftar memiliki tingkat dropout 55,9% (584 dari 1.045 mahasiswa), lebih tinggi daripada rata-rata populasi 32,1%.
+- **Tindakan:** Tawarkan kelas malam atau blended learning, pilihan beban SKS yang lebih fleksibel, dan jadwal konseling yang dapat diakses di luar jam kerja. Dukungan ini tidak boleh diberikan hanya berdasarkan usia; mahasiswa perlu dinilai juga dari performa akademik dan kondisi kerja/keluarga.
+- **Implementasi:** Saat registrasi atau setelah pemicu EWS, tanyakan kebutuhan jadwal dan tanggung jawab pekerjaan/keluarga. Berikan opsi jadwal yang tersedia dan evaluasi setelah satu semester apakah beban studi dapat ditingkatkan atau tetap disesuaikan.
+- **Indikator keberhasilan:** tingkat retensi mahasiswa usia 26+ yang menggunakan dukungan fleksibel, tingkat kehadiran, dan perubahan performa akademik dibandingkan dengan kelompok usia yang sama tanpa dukungan.
