@@ -44,7 +44,7 @@ pip install pandas numpy matplotlib seaborn scikit-learn
 
 1. Pastikan semua file berikut berada dalam satu folder:
    - `app.py`
-   - `model/logistic_regression_model.pkl`
+   - `model-1-data.pkl`
    - `data.csv`
    - `requirements.txt`
 2. Buat dan aktifkan virtual environment, lalu instal dependency:
@@ -61,11 +61,11 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-4. Buka alamat lokal yang ditampilkan Streamlit, biasanya `[student-dropout-streamlit](https://student-dropout-detection.streamlit.app/)`.
+4. Buka alamat lokal yang ditampilkan Streamlit, biasanya `http://localhost:8501`.
 
 ## Deployment Streamlit Community Cloud
 
-1. Unggah proyek ke repository GitHub yang berisi `app.py`, `model/logistic_regression_model.pkl`, `data.csv`, dan `requirements.txt`.
+1. Unggah proyek ke repository GitHub yang berisi `app.py`, `model-1-data.pkl`, `data.csv`, dan `requirements.txt`.
 2. Buka [Streamlit Community Cloud](https://share.streamlit.io/) dan masuk dengan akun GitHub.
 3. Pilih **Deploy an app**, lalu isi:
    - Repository: repository GitHub proyek ini
@@ -76,7 +76,7 @@ streamlit run app.py
 Karena file model dan dataset dibaca menggunakan path relatif terhadap `app.py`, aplikasi dapat dijalankan baik secara lokal maupun pada Streamlit Community Cloud tanpa perubahan path.
 
 ## Link Streamlit
-https://devi-lam-projek-akhir-penerepan-ds-app-d5k3mh.streamlit.app/
+[student-dropout-streamlit](https://student-dropout-detection.streamlit.app/)
 
 ## Business Dashboard
 
@@ -102,7 +102,7 @@ Overview Key Metrics (KPIs):
     - Proporsi Pemegang Beasiswa (Scholarship_holder) dan Penunggak Biaya (Debtor).
     - Distribusi Usia Pendaftaran (Age at Enrollment) dan Jenis Program Studi (Course).
 
-Link Dashboard: https://datastudio.google.com/reporting/c3c4899b-3611-477c-8c86-20bfdcadd431
+[link dashboard](https://datastudio.google.com/reporting/c3c4899b-3611-477c-8c86-20bfdcadd431)
 
 
 
