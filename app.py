@@ -7,7 +7,7 @@ import streamlit as st
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data.csv"
-MODEL_PATH = BASE_DIR / "model-1-data.pkl"
+MODEL_PATH = BASE_DIR / "model" / "logistic_regression_model.pkl"
 
 CATEGORICAL_FEATURES = [
     "Marital_status",
@@ -117,7 +117,7 @@ def load_model_and_metadata():
     feature_names = model_data["feature_names"]
     if model_data["coefficient"].shape[1] != len(feature_names):
         raise ValueError(
-            "Jumlah fitur model-1 tidak sesuai dengan preprocessing dataset "
+            "Jumlah fitur Logistic Regression tidak sesuai dengan preprocessing dataset "
             f"({model_data['coefficient'].shape[1]} != {len(feature_names)})."
         )
 
@@ -146,7 +146,7 @@ st.divider()
 try:
     model_data, feature_names, defaults = load_model_and_metadata()
 except Exception as e:
-    st.error(f"Gagal memuat model-1 atau dataset. Detail: {e}")
+    st.error(f"Gagal memuat model Logistic Regression atau dataset. Detail: {e}")
     st.stop()
 
 st.sidebar.header("📋 Input Parameter Mahasiswa")
