@@ -6,7 +6,7 @@ Lembaga Pendidikan Tinggi / Edutech menghadapi tantangan besar terkait tingginya
 
 ### Permasalahan Bisnis
 
-1. **Tingginya Angka Dropout Mahasiswa:** Terdapat proporsi signifikan mahasiswa yang berhenti di tengah jalan (sekitar 32,1% dari total populasi mahasiswa pada himpunan data).
+1. **Tingginya Tingkat Dropout Mahasiswa:** Fenomena mahasiswa yang berhenti sebelum menyelesaikan studi berdampak pada reputasi akademik dan pendapatan institusi. Perlu diketahui sejauh mana masalah ini terjadi serta karakteristik mahasiswa yang berisiko mengalami *dropout*.
 2. **Identifikasi Dini Faktor Risiko:** Kurangnya visibilitas institusi terhadap faktor-faktor utama yang paling memicu *dropout* (seperti kinerja akademis di semester awal, status akademik/keuangan, beban unit kurikuler, hingga demografi).
 3. **Optimasi Alokasi Bantuan & Intervensi:** Belum adanya sistem penunjang keputusan untuk memprioritaskan mahasiswa yang membutuhkan bantuan bimbingan akademis maupun keringanan finansial/beasiswa secara presisi.
 
@@ -28,44 +28,54 @@ Lembaga Pendidikan Tinggi / Edutech menghadapi tantangan besar terkait tingginya
 ### Persiapan
 
 - **Sumber Data:** Dataset siswa/mahasiswa Edutech [data.csv](<https://github.com/dicodingacademy/dicoding_dataset/blob/main/students_performance/data.csv>) yang terdiri dari 4.424 baris data dan 37 kolom (meliputi data demografi, kualifikasi terdahulu, indikator ekonomi makro, performa unit kurikuler semester 1 & 2, serta status akhir mahasiswa).
+- **Versi Python:** Proyek ini dikembangkan dan diuji dengan **Python 3.11**. Gunakan Python 3.11 agar environment sesuai dengan konfigurasi proyek.
 
-- **Setup Environment:**
-```bash
-# Membuat virtual environment (opsional)
-python -m venv venv
-source venv/bin/activate  # Untuk Linux/Mac
-# venv\Scripts\activate   # Untuk Windows
+### Setup Environment dan Instalasi Dependency
 
-# Instalasi library yang dibutuhkan
-pip install pandas numpy matplotlib seaborn scikit-learn
+Jalankan semua perintah berikut dari direktori utama proyek (folder yang berisi `app.py`, `data.csv`, `requirements.txt`, dan folder `model`).
+
+#### Windows (PowerShell)
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-## Menjalankan Prototype Streamlit
+Jika kebijakan PowerShell memblokir aktivasi virtual environment, gunakan prompt Command Prompt (`cmd.exe`) dengan perintah berikut:
 
-1. Pastikan semua file berikut berada dalam satu folder:
-   - `app.py`
-   - `model-1-data.pkl`
-   - `data.csv`
-   - `requirements.txt`
-2. Buat dan aktifkan virtual environment, lalu instal dependency:
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+```bat
+py -3.11 -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-3. Jalankan aplikasi dari folder proyek:
+#### Linux atau macOS
 
 ```bash
-streamlit run app.py
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-4. Buka alamat lokal yang ditampilkan Streamlit, biasanya `http://localhost:8501`.
+### Menjalankan Dashboard dan Prediksi
+
+`app.py` merupakan berkas Streamlit yang sekaligus menampilkan dashboard prediksi dan menjalankan proses prediksi risiko *dropout*. Setelah virtual environment aktif dan dependency berhasil dipasang, jalankan:
+
+```bash
+python -m streamlit run app.py
+```
+
+Buka alamat lokal yang ditampilkan terminal, biasanya `http://localhost:8501`. Pastikan berkas `data.csv` dan model `model/logistic_regression_model.pkl` tersedia pada lokasi yang disebutkan karena `app.py` membacanya secara relatif terhadap lokasi berkas tersebut.
+
+Untuk menghentikan aplikasi, tekan `Ctrl+C` pada terminal.
 
 ## Deployment Streamlit Community Cloud
 
-1. Unggah proyek ke repository GitHub yang berisi `app.py`, `model-1-data.pkl`, `data.csv`, dan `requirements.txt`.
+1. Unggah proyek ke repository GitHub yang berisi `app.py`, `data.csv`, `requirements.txt`, dan folder `model` dengan berkas `model/logistic_regression_model.pkl`.
 2. Buka [Streamlit Community Cloud](https://share.streamlit.io/) dan masuk dengan akun GitHub.
 3. Pilih **Deploy an app**, lalu isi:
    - Repository: repository GitHub proyek ini
@@ -122,31 +132,31 @@ Analisis pada 4.424 mahasiswa menunjukkan bahwa 1.421 mahasiswa (32,1%) berstatu
 
 ### Performa Model
 
-Prototipe aplikasi menggunakan **Logistic Regression** sebagai model utama. Pada data uji berjumlah 885 mahasiswa (20% data dengan pembagian stratifikasi), model memperoleh:
+Prototipe aplikasi menggunakan **Logistic Regression** sebagai model utama. Data training difilter hanya untuk status `Dropout` dan `Graduate`; data `Enrolled` disimpan terpisah dan tidak dilibatkan dalam training. Pada data uji berjumlah 726 mahasiswa (20% data dengan pembagian stratifikasi), model memperoleh:
 
-- **Accuracy: 87,91%** — sekitar 88 dari 100 prediksi sesuai dengan status aktual.
-- **Precision untuk dropout: 84,98%** — dari seluruh mahasiswa yang diprediksi dropout, sekitar 85% memang benar-benar dropout.
-- **Recall untuk dropout: 75,70%** — model berhasil mendeteksi sekitar 76% dari seluruh mahasiswa dropout aktual.
-- **F1-score untuk dropout: 80,07%** — keseimbangan antara precision dan recall untuk kelas dropout.
+- **Accuracy: 92,42%** — sekitar 92 dari 100 prediksi sesuai dengan status aktual.
+- **Precision untuk dropout: 91,64%** — dari seluruh mahasiswa yang diprediksi dropout, sekitar 92% memang benar-benar dropout.
+- **Recall untuk dropout: 88,73%** — model berhasil mendeteksi sekitar 89% dari seluruh mahasiswa dropout aktual.
+- **F1-score untuk dropout: 90,16%** — keseimbangan antara precision dan recall untuk kelas dropout.
 
-Untuk kebutuhan *early warning system*, recall sangat penting karena kegagalan mendeteksi mahasiswa berisiko dapat membuat institusi melewatkan kesempatan untuk membantu. Logistic Regression dipilih karena recall-nya lebih tinggi daripada Random Forest pada data uji (75,70% dibandingkan 70,77%), meskipun precision-nya lebih rendah (84,98% dibandingkan 88,94%). Dengan kata lain, model ini lebih baik dalam menangkap mahasiswa yang benar-benar berisiko, tetapi juga menghasilkan lebih banyak sinyal peringatan palsu. F1-score Logistic Regression juga lebih tinggi (80,07% dibandingkan 78,82%), sehingga model ini lebih seimbang untuk kasus penggunaan saat ini.
+Untuk kebutuhan *early warning system*, recall sangat penting karena kegagalan mendeteksi mahasiswa berisiko dapat membuat institusi melewatkan kesempatan untuk membantu. Pada data uji yang telah difilter, Logistic Regression menghasilkan recall dropout 88,73%, sedikit lebih tinggi daripada Random Forest (87,32%). Precision Logistic Regression juga tinggi (91,64%), sehingga model tetap seimbang dalam menangkap risiko tanpa terlalu banyak menghasilkan sinyal peringatan palsu.
 
 ### Fitur Paling Berpengaruh
 
-Analisis **feature importance Random Forest** menunjukkan bahwa sepuluh fitur paling berpengaruh menyumbang sekitar 38,5% dari total kepentingan model. Fitur teratas adalah:
+Analisis **feature importance Random Forest** pada data training yang telah difilter menunjukkan bahwa sepuluh fitur paling berpengaruh menyumbang sekitar 40,2% dari total kepentingan model. Fitur teratas adalah:
 
 | Peringkat | Fitur | Nilai kepentingan |
 |---|---|---:|
-| 1 | Nilai semester 2 (`Curricular_units_2nd_sem_grade`) | 0,0938 |
-| 2 | Nol unit mata kuliah disetujui pada semester 2 (`approved_0`) | 0,0623 |
-| 3 | Nilai semester 1 (`Curricular_units_1st_sem_grade`) | 0,0452 |
-| 4 | Nol unit mata kuliah disetujui pada semester 1 (`approved_0`) | 0,0377 |
-| 5 | SPP tidak lunas tepat waktu (`Tuition_fees_up_to_date_0`) | 0,0371 |
-| 6 | SPP lunas tepat waktu (`Tuition_fees_up_to_date_1`) | 0,0328 |
-| 7 | Nilai masuk (`Admission_grade`) | 0,0231 |
-| 8 | Nilai kualifikasi sebelumnya (`Previous_qualification_grade`) | 0,0221 |
-| 9 | Enam unit mata kuliah disetujui pada semester 2 (`approved_6`) | 0,0165 |
-| 10 | Enam unit mata kuliah disetujui pada semester 1 (`approved_6`) | 0,0141 |
+| 1 | Nilai semester 2 (`Curricular_units_2nd_sem_grade`) | 0,0930 |
+| 2 | Nilai semester 1 (`Curricular_units_1st_sem_grade`) | 0,0662 |
+| 3 | Nol unit mata kuliah disetujui pada semester 2 (`approved_0`) | 0,0469 |
+| 4 | SPP lunas tepat waktu (`Tuition_fees_up_to_date_1`) | 0,0407 |
+| 5 | SPP tidak lunas tepat waktu (`Tuition_fees_up_to_date_0`) | 0,0356 |
+| 6 | Nol unit mata kuliah disetujui pada semester 1 (`approved_0`) | 0,0288 |
+| 7 | Enam unit mata kuliah disetujui pada semester 2 (`approved_6`) | 0,0266 |
+| 8 | Enam unit mata kuliah disetujui pada semester 1 (`approved_6`) | 0,0247 |
+| 9 | Nilai masuk (`Admission_grade`) | 0,0206 |
+| 10 | Nilai kualifikasi sebelumnya (`Previous_qualification_grade`) | 0,0192 |
 
 Hasil ini menegaskan bahwa performa semester berjalan adalah sinyal paling dini dan paling informatif. Nilai dan jumlah unit yang disetujui menunjukkan apakah mahasiswa mampu mengikuti ritme akademik. Status pembayaran SPP juga penting karena mengungkap hambatan finansial yang dapat menghentikan proses belajar. Nilai masuk dan nilai kualifikasi sebelumnya berfungsi sebagai konteks kesiapan awal, tetapi pengaruhnya lebih kecil dibandingkan perkembangan akademik setelah mahasiswa mulai kuliah.
 
